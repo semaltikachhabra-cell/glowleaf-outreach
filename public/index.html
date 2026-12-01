@@ -1,54 +1,124 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Glowleaf Creator Outreach</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=IBM+Plex+Mono:wght@400;500;600&family=Caveat:wght@600&family=Bowlby+One&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#faf7f4;--card:#fff;--ink:#231f1c;--mute:#7a716a;--line:#ece5df;--brand:#c2410c;--brand2:#ea580c;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--info:#1d4ed8;--infobg:#dbeafe;--gray:#57534e;--graybg:#e7e5e4}
-@media(prefers-color-scheme:dark){:root{--bg:#161311;--card:#211d1a;--ink:#f5efea;--mute:#a39a92;--line:#352f2a;--brand:#fb923c;--brand2:#f97316;--ok:#4ade80;--okbg:#14301d;--warn:#fbbf24;--warnbg:#3a2a0b;--bad:#f87171;--badbg:#3b1616;--info:#93c5fd;--infobg:#172554;--gray:#d6d3d1;--graybg:#3a3532}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
-.wrap{max-width:880px;margin:0 auto;padding:28px 16px 64px}
-header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
-.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand2),#f59e0b);display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
-h1{font-size:22px;margin:0;letter-spacing:-.01em}.sub{color:var(--mute);font-size:13px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
-.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 14px}
-.drop{display:block;width:100%;border:2px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;transition:.15s}
-.drop:hover,.drop.on{border-color:var(--brand2);background:color-mix(in srgb,var(--brand2) 6%,transparent)}
-.drop b{display:block;font-size:16px}.drop span{color:var(--mute);font-size:13px}
-.file{display:none;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;background:var(--bg);border-radius:10px;font-size:14px}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
-button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff}
-button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
-.msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;display:none}
-.msg.err{display:block;background:var(--badbg);color:var(--bad)}.msg.ok{display:block;background:var(--okbg);color:var(--ok)}
-.msg ul{margin:6px 0 0 18px;padding:0}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
-.stat{background:var(--bg);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mute)}
-.inv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}.inv:first-of-type{border-top:0}
-.inv .n{font-weight:600}.inv .e{color:var(--mute);font-size:13px;word-break:break-all}.inv .t{color:var(--mute);font-size:13px;grid-column:1/-1}
-.pill{align-self:start;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
-.CONFIRMED{background:var(--okbg);color:var(--ok)}.DECLINED{background:var(--graybg);color:var(--gray)}.NO_RESPONSE{background:var(--graybg);color:var(--gray)}.ESCALATED{background:var(--warnbg);color:var(--warn)}.PENDING{background:var(--infobg);color:var(--info)}
-.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:10px;padding:8px 0;font-size:13px;border-top:1px solid var(--line)}.tl li:first-child{border-top:0}
-.tl time{color:var(--mute);min-width:62px}.tl .s{color:var(--mute);word-break:break-word}
-pre.sum{background:var(--bg);border-radius:10px;padding:12px 14px;margin:0;font:13px/1.6 ui-monospace,Menlo,monospace;overflow:auto}
-.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand2);margin-right:6px;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
-.empty{color:var(--mute);text-align:center;padding:18px 0;font-size:14px}.note{color:var(--mute);font-size:12px;margin-top:10px}
-</style></head><body><div class="wrap">
-<header><div class="logo">G</div><div><h1>Glowleaf creator outreach</h1><div class="sub">Upload a roster. Every creator is emailed, replies are handled automatically, and the manager gets one summary.</div></div></header>
+:root{--paper:#f4ecdd;--paper2:#efe3cf;--card:#fbf6ec;--ink:#22201d;--mute:#7b7468;--line:#e3d6bf;--pink:#ee5a9b;--pinkbg:#f6c6d6;--green:#3f8b57;--sage:#9dbf9a;--tan:#e3cfa9;--sky:#cfe3d6;--gold:#e6a93a}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.55 "IBM Plex Mono",ui-monospace,Menlo,monospace;background:var(--paper);background-image:radial-gradient(rgba(34,32,29,.09) 1px,transparent 1.2px);background-size:14px 14px}
+.wrap{max-width:900px;margin:0 auto;padding:22px 16px 80px}
 
-<div class="card"><h2>1 · Upload roster</h2>
-<label class="drop" id="drop"><input id="f" type="file" accept=".xlsx" hidden><b>Drop your .xlsx here, or click to choose</b><span>Needs two sheets: <i>Creators</i> and <i>Invitations</i></span></label>
-<div class="file" id="fi"></div>
-<div class="row"><button id="go" disabled>Start outreach</button><button class="ghost" id="rf">Refresh</button></div>
-<div class="msg" id="msg"></div>
-<div class="note">Emails are sent for real to the addresses in your sheet. Nothing goes out if the file has a problem.</div></div>
+/* ---------- hero ---------- */
+.hero{position:relative;padding:8px 4px 0}
+.brand{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+h1{margin:0;font:400 clamp(54px,11vw,92px)/.95 Lobster,cursive;color:var(--pink);letter-spacing:-.01em;text-shadow:4px 4px 0 var(--green),5px 5px 0 rgba(34,32,29,.12);transform:rotate(-2deg);display:inline-block}
+.tag{font-size:12px;letter-spacing:.22em;color:var(--green);font-weight:600;margin:6px 0 0 6px}
+.hand{font:600 22px/1.15 Caveat,cursive;margin:18px 0 0 6px;transform:rotate(-4deg);max-width:240px}
+.hand svg{display:block;margin-top:2px}
+.stamp{width:112px;height:112px;flex:none;transform:rotate(10deg)}
+.scene{position:relative;margin:-96px 0 -20px auto;width:min(560px,86%);pointer-events:none}
+.scene svg{width:100%;height:auto;display:block}
+@media(max-width:620px){.scene{margin-top:-30px;width:100%}.stamp{width:84px;height:84px}}
+
+/* ---------- folder cards ---------- */
+.folder{position:relative;background:var(--card);border:1.5px solid var(--ink);border-radius:6px 22px 22px 22px;padding:26px 20px 22px;margin:34px 0 18px;box-shadow:5px 5px 0 rgba(34,32,29,.14)}
+.folder>.tab{position:absolute;top:-27px;left:18px;height:28px;padding:0 20px;border:1.5px solid var(--ink);border-bottom:0;border-radius:12px 12px 0 0;background:var(--tan);font-weight:600;font-size:12px;letter-spacing:.16em;display:flex;align-items:center;gap:8px}
+.folder.pk>.tab{background:var(--pinkbg)}.folder.gr>.tab{background:var(--sky)}
+.folder>.tab::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--card)}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.1em;color:var(--pink)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--pink);animation:p 1.2s infinite}@keyframes p{50%{opacity:.2;transform:scale(.7)}}
+
+/* ---------- upload ---------- */
+.drop{display:block;width:100%;border:2px dashed var(--ink);border-radius:16px;padding:26px 16px;text-align:center;cursor:pointer;background:rgba(238,90,155,.06);transition:.15s}
+.drop:hover,.drop.on{background:rgba(238,90,155,.16);transform:rotate(-.4deg)}
+.drop b{display:block;font:400 22px Bowlby One,Impact,sans-serif;letter-spacing:.01em;color:var(--ink)}
+.drop span{font-size:13px;color:var(--mute)}
+.drop svg{width:46px;height:46px;margin-bottom:6px}
+.file{display:none;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;background:var(--paper2);border:1.5px solid var(--line);border-radius:12px;font-size:13px}
+.row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:16px}
+button{font:600 14px "IBM Plex Mono",monospace;letter-spacing:.06em;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:999px;padding:11px 22px;cursor:pointer;background:var(--pink);color:#fff;box-shadow:3px 3px 0 var(--ink);transition:.1s}
+button:hover:not(:disabled){transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}button:active:not(:disabled){transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+button.ghost{background:var(--card);color:var(--ink)}button:disabled{opacity:.45;cursor:not-allowed;box-shadow:2px 2px 0 var(--ink)}
+.msg{margin-top:16px;padding:12px 14px;border-radius:12px;font-size:13px;display:none;border:1.5px solid var(--ink)}
+.msg.err{display:block;background:#fbd9d9}.msg.ok{display:block;background:var(--sky)}.msg ul{margin:6px 0 0 18px;padding:0}
+.note{color:var(--mute);font-size:12px;margin-top:14px}
+
+/* ---------- stats ---------- */
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 0}
+.chip{flex:1;min-width:104px;background:var(--card);border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;text-align:center;box-shadow:3px 3px 0 rgba(34,32,29,.14)}
+.chip:nth-child(odd){transform:rotate(-1.2deg)}.chip:nth-child(even){transform:rotate(1deg)}
+.chip b{display:block;font:400 30px Bowlby One,Impact,sans-serif;line-height:1.1}.chip span{font-size:11px;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.chip.hi b{color:var(--pink)}
+
+/* ---------- creators ---------- */
+.inv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1.5px dashed var(--line)}.inv:first-of-type{border-top:0;padding-top:2px}
+.inv .n{font:400 20px Bowlby One,Impact,sans-serif;letter-spacing:.01em}.inv .n small{font:500 12px "IBM Plex Mono";color:var(--mute);letter-spacing:.06em}
+.inv .e{color:var(--mute);font-size:12px;word-break:break-all}.inv .t{font-size:13px;grid-column:1/-1;color:#4b463e}
+.pill{align-self:start;padding:4px 12px;border:1.5px solid var(--ink);border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.08em;white-space:nowrap;text-transform:uppercase}
+.CONFIRMED{background:#bfe3c6}.DECLINED{background:#ded8cc}.NO_RESPONSE{background:#ded8cc}.ESCALATED{background:#f7dc9a}.PENDING{background:var(--pinkbg)}
+
+/* ---------- summary / timeline ---------- */
+pre.sum{background:#22201d;color:#f4ecdd;border-radius:14px;padding:14px 16px;margin:0;font:500 13px/1.8 "IBM Plex Mono",monospace;overflow:auto;box-shadow:4px 4px 0 var(--pink)}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:12px;padding:9px 0;font-size:12.5px;border-top:1.5px dashed var(--line)}.tl li:first-child{border-top:0}
+.tl time{color:var(--mute);min-width:66px}.tl .s{color:var(--mute);word-break:break-word}.empty{color:var(--mute);text-align:center;padding:14px 0}
+footer{margin-top:30px;text-align:center;font:600 20px Caveat,cursive;color:var(--green)}
+</style></head><body><div class="wrap">
+
+<div class="hero">
+ <div class="brand">
+  <div>
+   <h1>glowleaf</h1>
+   <div class="tag">CREATOR OUTREACH</div>
+   <div class="hand">upload a roster,<br>close the deals,<br>sleep better.
+    <svg width="150" height="10" viewBox="0 0 150 10" aria-hidden="true"><path d="M2 6 Q 20 1 40 6 T 80 6 T 120 5 T 148 6" fill="none" stroke="#ee5a9b" stroke-width="3" stroke-linecap="round"/></svg>
+   </div>
+  </div>
+  <svg class="stamp" viewBox="0 0 120 120" aria-hidden="true">
+   <defs><path id="circ" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0"/></defs>
+   <circle cx="60" cy="60" r="56" fill="none" stroke="#22201d" stroke-width="1.5"/><circle cx="60" cy="60" r="33" fill="none" stroke="#22201d" stroke-width="1.5"/>
+   <text font-family="IBM Plex Mono,monospace" font-size="9.5" letter-spacing="2.2" fill="#22201d" font-weight="600"><textPath href="#circ">GLOWLEAF · CREATOR OUTREACH · EST. 2026 ·</textPath></text>
+   <circle cx="60" cy="60" r="22" fill="#22201d"/>
+   <path d="M60 74 C48 68 48 50 60 44 C72 50 72 68 60 74Z" fill="#ee5a9b"/><path d="M60 72 L60 50" stroke="#22201d" stroke-width="2"/>
+  </svg>
+ </div>
+ <div class="scene" aria-hidden="true">
+  <svg viewBox="0 0 560 230">
+   <defs><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><line x1="0" y1="0" x2="0" y2="6" stroke="#3f8b57" stroke-width="1.3" opacity=".75"/></pattern></defs>
+   <circle cx="150" cy="40" r="22" fill="#ee5a9b"/>
+   <path d="M20 215 L170 90 L225 140 L300 60 L400 150 L450 105 L545 215Z" fill="#cfe3d6" stroke="#22201d" stroke-width="1.5" stroke-linejoin="round"/>
+   <path d="M20 215 L170 90 L225 140 L300 60 L400 150 L450 105 L545 215Z" fill="url(#hatch)" opacity=".55"/>
+   <path d="M170 90 L190 140 L225 140 M300 60 L318 125 L370 128 M450 105 L440 150 L400 150" fill="none" stroke="#22201d" stroke-width="1.2" opacity=".6"/>
+  </svg>
+ </div>
+</div>
+
+<!-- UPLOAD -->
+<section class="folder pk"><div class="tab">1 · UPLOAD ROSTER</div>
+ <label class="drop" id="drop"><input id="f" type="file" accept=".xlsx" hidden>
+  <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V20M14 29l10-10 10 10" fill="none" stroke="#ee5a9b" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 42h32" stroke="#22201d" stroke-width="3" stroke-linecap="round"/></svg>
+  <b>Drop your .xlsx here</b><span>or click to choose · needs <i>Creators</i> and <i>Invitations</i> sheets</span></label>
+ <div class="file" id="fi"></div>
+ <div class="row"><button id="go" disabled>Start outreach</button><button class="ghost" id="rf">Refresh</button></div>
+ <div class="msg" id="msg"></div>
+ <div class="note">Emails go out for real to the addresses in your sheet. If the file has a problem, nothing is sent and the manager is told.</div>
+</section>
 
 <div id="live" style="display:none">
-<div class="stats" id="stats"></div>
-<div class="card"><h2>2 · Creators <span id="spin"></span></h2><div id="invs"></div></div>
-<div class="card" id="sumCard" style="display:none"><h2>Manager summary</h2><pre class="sum" id="sum"></pre></div>
-<div class="card"><h2>Email activity</h2><ul class="tl" id="tl"></ul></div>
+ <div class="stats" id="stats"></div>
+
+ <section class="folder gr"><div class="tab">2 · CREATORS <span id="spin"></span></div><div id="invs"></div></section>
+ <section class="folder" id="sumCard" style="display:none"><div class="tab">MANAGER SUMMARY</div><pre class="sum" id="sum"></pre></section>
+ <section class="folder"><div class="tab">EMAIL ACTIVITY</div><ul class="tl" id="tl"></ul></section>
 </div>
+
+<footer>
+ <svg width="170" height="60" viewBox="0 0 170 60" aria-hidden="true"><path d="M10 52 C 50 40 95 32 150 6" fill="none" stroke="#22201d" stroke-width="1.6"/><path d="M40 44 C 28 30 40 18 56 22 C 56 34 52 40 40 44Z" fill="#9dbf9a" stroke="#22201d" stroke-width="1.3"/><path d="M80 34 C 68 20 80 8 96 12 C 96 24 92 30 80 34Z" fill="#9dbf9a" stroke="#22201d" stroke-width="1.3"/><circle cx="112" cy="26" r="9" fill="#ee5a9b" stroke="#22201d" stroke-width="1.3"/><circle cx="109" cy="23" r="2.2" fill="#fff" opacity=".8"/><circle cx="132" cy="16" r="8" fill="#ee5a9b" stroke="#22201d" stroke-width="1.3"/><circle cx="129.5" cy="13.5" r="2" fill="#fff" opacity=".8"/></svg><br>
+ better days for creators &amp; brands
+</footer>
 </div>
+
 <script>
 const $=id=>document.getElementById(id);let file=null,run=null,timer=null;
 try{run=localStorage.getItem('run')}catch(e){}
@@ -59,7 +129,7 @@ const d=$('drop');['dragover','dragenter'].forEach(t=>d.addEventListener(t,e=>{e
 ['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('on')}));
 d.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
 function show(kind,html){const m=$('msg');m.className='msg '+kind;m.innerHTML=html}
-$('go').onclick=async()=>{if(!file)return;$('go').disabled=true;$('go').textContent='Sending…';show('','');$('msg').style.display='none';
+$('go').onclick=async()=>{if(!file)return;$('go').disabled=true;$('go').textContent='Sending…';$('msg').style.display='none';
  try{const b=await file.arrayBuffer();let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));
   const r=await fetch('/api/run',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({file_base64:btoa(s)})});const j=await r.json();
   if(!j.ok){show('err','<b>'+esc(j.error||'Something went wrong')+'</b>'+((j.problems||[]).length?'<ul>'+j.problems.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+(j.manager_notified?'<div>The manager has been told.</div>':''))}
@@ -68,13 +138,16 @@ $('go').onclick=async()=>{if(!file)return;$('go').disabled=true;$('go').textCont
  $('go').disabled=false;$('go').textContent='Start outreach'};
 $('rf').onclick=()=>load(true);
 const time=t=>t?new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
-async function load(poke){if(!run)return;
- try{if(poke)fetch('/api/tick').catch(()=>{});const r=await fetch('/api/status?run_id='+encodeURIComponent(run));const a=await r.json();const x=a[0];if(!x)return;
+async function load(poke){
+ try{if(!run){const l=await (await fetch('/api/status')).json();if(Array.isArray(l)&&l.length){run=l[l.length-1].run_id}}
+  if(!run)return;
+  if(poke)fetch('/api/tick').catch(()=>{});
+  const a=await (await fetch('/api/status?run_id='+encodeURIComponent(run))).json();const x=a[0];if(!x)return;
   $('live').style.display='block';
   const c={CONFIRMED:0,PENDING:0,ESCALATED:0,DECLINED:0,NO_RESPONSE:0};x.invites.forEach(i=>c[i.status]=(c[i.status]||0)+1);
-  $('stats').innerHTML=[['Total',x.invites.length],['Confirmed',c.CONFIRMED],['In progress',c.PENDING],['Escalated',c.ESCALATED],['Declined',c.DECLINED],['No response',c.NO_RESPONSE]].map(([k,v])=>'<div class="stat"><b>'+v+'</b><span>'+k+'</span></div>').join('');
-  $('invs').innerHTML=x.invites.map(i=>'<div class="inv"><div><div class="n">'+esc(i.creator)+' <span style="color:var(--mute);font-weight:400">· '+esc(i.invite_id)+'</span></div><div class="e">'+esc(i.email)+'</div></div><span class="pill '+i.status+'">'+i.status.replace('_',' ')+(i.status==='CONFIRMED'?' · '+i.fee:'')+'</span><div class="t">'+esc(i.campaign)+(i.status==='PENDING'?' · offer '+i.offered:'')+(i.note?' · '+esc(i.note):'')+'</div></div>').join('');
-  $('spin').innerHTML=x.complete?'':'<span class="dot"></span><span style="text-transform:none;letter-spacing:0">live</span>';
+  $('stats').innerHTML=[['Total',x.invites.length,0],['Confirmed',c.CONFIRMED,1],['In progress',c.PENDING,0],['Escalated',c.ESCALATED,0],['Declined',c.DECLINED,0],['No response',c.NO_RESPONSE,0]].map(([k,v,h])=>'<div class="chip'+(h&&v?' hi':'')+'"><b>'+v+'</b><span>'+k+'</span></div>').join('');
+  $('invs').innerHTML=x.invites.map(i=>'<div class="inv"><div><div class="n">'+esc(i.creator)+' <small>'+esc(i.invite_id)+'</small></div><div class="e">'+esc(i.email)+'</div></div><span class="pill '+i.status+'">'+i.status.replace('_',' ')+(i.status==='CONFIRMED'?' · '+i.fee:'')+'</span><div class="t">'+esc(i.campaign)+(i.status==='PENDING'?' · offer '+i.offered:'')+(i.note?' · '+esc(i.note):'')+'</div></div>').join('');
+  $('spin').innerHTML=x.complete?'':'<span class="live"><span class="dot"></span>LIVE</span>';
   $('sumCard').style.display=x.complete?'block':'none';
   if(x.complete)$('sum').textContent=x.invites.map(i=>i.invite_id+' | '+i.status+' | '+(i.status==='CONFIRMED'?i.fee:'-')).join('\n');
   $('tl').innerHTML=x.emails.slice().reverse().map(e=>'<li><time>'+time(e.at)+'</time><div><div>'+(e.sent?'✉️':'⚠️')+' '+esc(e.subject)+'</div><div class="s">to '+esc(e.to)+(e.sent?'':' · failed: '+esc(e.error||''))+'</div></div></li>').join('')||'<li class="empty">No emails yet</li>';
