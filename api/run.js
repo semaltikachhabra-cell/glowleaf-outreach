@@ -19,7 +19,10 @@ module.exports = async (req, res) => {
       buf = raw;
     }
     const r = await startRun(buf);
-    if (r.ok) tick().catch(() => {});
+    if (r.ok) { // start the self-chaining poller
+      const host = req.headers["x-forwarded-host"] || req.headers.host;
+      try { await fetch(`https://${host}/api/tick`, { headers: { authorization: `Bearer ${process.env.TICK_SECRET || ""}` }, signal: AbortSignal.timeout(2500) }); } catch (e) {}
+    }
     return res.status(r.ok ? 200 : 422).json(r);
   } catch (e) { return res.status(500).json({ ok: false, error: "Unexpected error: " + (e.message || e) }); }
 };

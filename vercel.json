@@ -1,1 +1,4 @@
-{ "functions": { "api/run.js": { "maxDuration": 60 }, "api/tick.js": { "maxDuration": 60 } } }
+{
+  "functions": { "api/run.js": { "maxDuration": 60 }, "api/tick.js": { "maxDuration": 60 } },
+  "crons": [{ "path": "/api/tick", "schedule": "0 */6 * * *" }]
+}
