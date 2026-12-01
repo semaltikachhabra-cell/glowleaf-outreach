@@ -1,14 +1,84 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glowleaf Creator Outreach</title>
-<style>body{font:15px system-ui;max-width:760px;margin:2rem auto;padding:0 1rem;color:#222}pre{background:#f4f4f4;padding:1rem;overflow:auto;border-radius:6px}button{padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}</style></head><body>
-<h1>Glowleaf creator outreach</h1>
-<p>Upload the roster (.xlsx). Emails go to the addresses in the sheet; replies are handled automatically.</p>
-<input type="file" id="f" accept=".xlsx"> <button id="go">Start outreach</button> <button id="st">Refresh status</button>
-<pre id="out">-</pre>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glowleaf Creator Outreach</title>
+<style>
+:root{--bg:#faf7f4;--card:#fff;--ink:#231f1c;--mute:#7a716a;--line:#ece5df;--brand:#c2410c;--brand2:#ea580c;--ok:#15803d;--okbg:#dcfce7;--warn:#b45309;--warnbg:#fef3c7;--bad:#b91c1c;--badbg:#fee2e2;--info:#1d4ed8;--infobg:#dbeafe;--gray:#57534e;--graybg:#e7e5e4}
+@media(prefers-color-scheme:dark){:root{--bg:#161311;--card:#211d1a;--ink:#f5efea;--mute:#a39a92;--line:#352f2a;--brand:#fb923c;--brand2:#f97316;--ok:#4ade80;--okbg:#14301d;--warn:#fbbf24;--warnbg:#3a2a0b;--bad:#f87171;--badbg:#3b1616;--info:#93c5fd;--infobg:#172554;--gray:#d6d3d1;--graybg:#3a3532}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 16px 64px}
+header{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--brand2),#f59e0b);display:grid;place-items:center;color:#fff;font-weight:700;font-size:20px}
+h1{font-size:22px;margin:0;letter-spacing:-.01em}.sub{color:var(--mute);font-size:13px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:16px;box-shadow:0 1px 2px rgba(0,0,0,.04)}
+.card h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--mute);margin:0 0 14px}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:28px 16px;text-align:center;cursor:pointer;transition:.15s}
+.drop:hover,.drop.on{border-color:var(--brand2);background:color-mix(in srgb,var(--brand2) 6%,transparent)}
+.drop b{display:block;font-size:16px}.drop span{color:var(--mute);font-size:13px}
+.file{display:none;align-items:center;gap:10px;margin-top:14px;padding:10px 14px;background:var(--bg);border-radius:10px;font-size:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-weight:600;border:0;border-radius:10px;padding:10px 18px;cursor:pointer;background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}button:disabled{opacity:.5;cursor:not-allowed}
+.msg{margin-top:14px;padding:12px 14px;border-radius:10px;font-size:14px;display:none}
+.msg.err{display:block;background:var(--badbg);color:var(--bad)}.msg.ok{display:block;background:var(--okbg);color:var(--ok)}
+.msg ul{margin:6px 0 0 18px;padding:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:16px}
+.stat{background:var(--bg);border-radius:12px;padding:12px;text-align:center}.stat b{display:block;font-size:22px}.stat span{font-size:12px;color:var(--mute)}
+.inv{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:14px 0;border-top:1px solid var(--line)}.inv:first-of-type{border-top:0}
+.inv .n{font-weight:600}.inv .e{color:var(--mute);font-size:13px;word-break:break-all}.inv .t{color:var(--mute);font-size:13px;grid-column:1/-1}
+.pill{align-self:start;padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;white-space:nowrap}
+.CONFIRMED{background:var(--okbg);color:var(--ok)}.DECLINED{background:var(--graybg);color:var(--gray)}.NO_RESPONSE{background:var(--graybg);color:var(--gray)}.ESCALATED{background:var(--warnbg);color:var(--warn)}.PENDING{background:var(--infobg);color:var(--info)}
+.tl{list-style:none;margin:0;padding:0}.tl li{display:flex;gap:10px;padding:8px 0;font-size:13px;border-top:1px solid var(--line)}.tl li:first-child{border-top:0}
+.tl time{color:var(--mute);min-width:62px}.tl .s{color:var(--mute);word-break:break-word}
+pre.sum{background:var(--bg);border-radius:10px;padding:12px 14px;margin:0;font:13px/1.6 ui-monospace,Menlo,monospace;overflow:auto}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--brand2);margin-right:6px;animation:p 1.2s infinite}@keyframes p{50%{opacity:.25}}
+.empty{color:var(--mute);text-align:center;padding:18px 0;font-size:14px}.note{color:var(--mute);font-size:12px;margin-top:10px}
+</style></head><body><div class="wrap">
+<header><div class="logo">G</div><div><h1>Glowleaf creator outreach</h1><div class="sub">Upload a roster. Every creator is emailed, replies are handled automatically, and the manager gets one summary.</div></div></header>
+
+<div class="card"><h2>1 · Upload roster</h2>
+<label class="drop" id="drop"><input id="f" type="file" accept=".xlsx" hidden><b>Drop your .xlsx here, or click to choose</b><span>Needs two sheets: <i>Creators</i> and <i>Invitations</i></span></label>
+<div class="file" id="fi"></div>
+<div class="row"><button id="go" disabled>Start outreach</button><button class="ghost" id="rf">Refresh</button></div>
+<div class="msg" id="msg"></div>
+<div class="note">Emails are sent for real to the addresses in your sheet. Nothing goes out if the file has a problem.</div></div>
+
+<div id="live" style="display:none">
+<div class="stats" id="stats"></div>
+<div class="card"><h2>2 · Creators <span id="spin"></span></h2><div id="invs"></div></div>
+<div class="card" id="sumCard" style="display:none"><h2>Manager summary</h2><pre class="sum" id="sum"></pre></div>
+<div class="card"><h2>Email activity</h2><ul class="tl" id="tl"></ul></div>
+</div>
+</div>
 <script>
-let run=null;const o=document.getElementById('out');
-document.getElementById('go').onclick=async()=>{const f=document.getElementById('f').files[0];if(!f){alert('Choose an xlsx file');return}
- const b=await f.arrayBuffer();let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));
- const r=await fetch('/api/run',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({file_base64:btoa(s)})});
- const j=await r.json();run=j.run_id;o.textContent=JSON.stringify(j,null,2)};
-document.getElementById('st').onclick=async()=>{await fetch('/api/tick');const r=await fetch('/api/status'+(run?'?run_id='+run:''));o.textContent=JSON.stringify(await r.json(),null,2)};
+const $=id=>document.getElementById(id);let file=null,run=null,timer=null;
+try{run=localStorage.getItem('run')}catch(e){}
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function pick(f){if(!f)return;file=f;$('fi').style.display='flex';$('fi').textContent='📄 '+f.name+'  ('+Math.ceil(f.size/1024)+' KB)';$('go').disabled=false}
+$('f').onchange=e=>pick(e.target.files[0]);
+const d=$('drop');['dragover','dragenter'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.add('on')}));
+['dragleave','drop'].forEach(t=>d.addEventListener(t,e=>{e.preventDefault();d.classList.remove('on')}));
+d.addEventListener('drop',e=>pick(e.dataTransfer.files[0]));
+function show(kind,html){const m=$('msg');m.className='msg '+kind;m.innerHTML=html}
+$('go').onclick=async()=>{if(!file)return;$('go').disabled=true;$('go').textContent='Sending…';show('','');$('msg').style.display='none';
+ try{const b=await file.arrayBuffer();let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));
+  const r=await fetch('/api/run',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({file_base64:btoa(s)})});const j=await r.json();
+  if(!j.ok){show('err','<b>'+esc(j.error||'Something went wrong')+'</b>'+((j.problems||[]).length?'<ul>'+j.problems.map(p=>'<li>'+esc(p)+'</li>').join('')+'</ul>':'')+(j.manager_notified?'<div>The manager has been told.</div>':''))}
+  else{run=j.run_id;try{localStorage.setItem('run',run)}catch(e){}show('ok','Outreach started: '+j.sent+' of '+j.invites+' emails sent.'+(j.failed&&j.failed.length?' '+j.failed.length+' failed.':''));load()}
+ }catch(e){show('err','Could not reach the server: '+esc(e.message))}
+ $('go').disabled=false;$('go').textContent='Start outreach'};
+$('rf').onclick=()=>load(true);
+const time=t=>t?new Date(t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit',second:'2-digit'}):'';
+async function load(poke){if(!run)return;
+ try{if(poke)fetch('/api/tick').catch(()=>{});const r=await fetch('/api/status?run_id='+encodeURIComponent(run));const a=await r.json();const x=a[0];if(!x)return;
+  $('live').style.display='block';
+  const c={CONFIRMED:0,PENDING:0,ESCALATED:0,DECLINED:0,NO_RESPONSE:0};x.invites.forEach(i=>c[i.status]=(c[i.status]||0)+1);
+  $('stats').innerHTML=[['Total',x.invites.length],['Confirmed',c.CONFIRMED],['In progress',c.PENDING],['Escalated',c.ESCALATED],['Declined',c.DECLINED],['No response',c.NO_RESPONSE]].map(([k,v])=>'<div class="stat"><b>'+v+'</b><span>'+k+'</span></div>').join('');
+  $('invs').innerHTML=x.invites.map(i=>'<div class="inv"><div><div class="n">'+esc(i.creator)+' <span style="color:var(--mute);font-weight:400">· '+esc(i.invite_id)+'</span></div><div class="e">'+esc(i.email)+'</div></div><span class="pill '+i.status+'">'+i.status.replace('_',' ')+(i.status==='CONFIRMED'?' · '+i.fee:'')+'</span><div class="t">'+esc(i.campaign)+(i.status==='PENDING'?' · offer '+i.offered:'')+(i.note?' · '+esc(i.note):'')+'</div></div>').join('');
+  $('spin').innerHTML=x.complete?'':'<span class="dot"></span><span style="text-transform:none;letter-spacing:0">live</span>';
+  $('sumCard').style.display=x.complete?'block':'none';
+  if(x.complete)$('sum').textContent=x.invites.map(i=>i.invite_id+' | '+i.status+' | '+(i.status==='CONFIRMED'?i.fee:'-')).join('\n');
+  $('tl').innerHTML=x.emails.slice().reverse().map(e=>'<li><time>'+time(e.at)+'</time><div><div>'+(e.sent?'✉️':'⚠️')+' '+esc(e.subject)+'</div><div class="s">to '+esc(e.to)+(e.sent?'':' · failed: '+esc(e.error||''))+'</div></div></li>').join('')||'<li class="empty">No emails yet</li>';
+  clearTimeout(timer);if(!x.complete)timer=setTimeout(()=>load(true),10000);
+ }catch(e){}}
+load();
 </script></body></html>
