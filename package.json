@@ -1,0 +1,14 @@
+{
+  "name": "glowleaf-outreach",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node test.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^2.9.0",
+    "nodemailer": "^10.6.2",
+    "xlsx": "0.18.5"
+  }
+}

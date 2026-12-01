@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Glowleaf Creator Outreach</title>
+<style>body{font:15px system-ui;max-width:760px;margin:2rem auto;padding:0 1rem;color:#222}pre{background:#f4f4f4;padding:1rem;overflow:auto;border-radius:6px}button{padding:.6rem 1.2rem;font-size:1rem;cursor:pointer}</style></head><body>
+<h1>Glowleaf creator outreach</h1>
+<p>Upload the roster (.xlsx). Emails go to the addresses in the sheet; replies are handled automatically.</p>
+<input type="file" id="f" accept=".xlsx"> <button id="go">Start outreach</button> <button id="st">Refresh status</button>
+<pre id="out">-</pre>
+<script>
+let run=null;const o=document.getElementById('out');
+document.getElementById('go').onclick=async()=>{const f=document.getElementById('f').files[0];if(!f){alert('Choose an xlsx file');return}
+ const b=await f.arrayBuffer();let s='';new Uint8Array(b).forEach(x=>s+=String.fromCharCode(x));
+ const r=await fetch('/api/run',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({file_base64:btoa(s)})});
+ const j=await r.json();run=j.run_id;o.textContent=JSON.stringify(j,null,2)};
+document.getElementById('st').onclick=async()=>{await fetch('/api/tick');const r=await fetch('/api/status'+(run?'?run_id='+run:''));o.textContent=JSON.stringify(await r.json(),null,2)};
+</script></body></html>
